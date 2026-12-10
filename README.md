@@ -41,10 +41,19 @@ home directory.
 Run from your frontend project root:
 
 ```bash
-npx skills add Quantiq-Software/quikb-skill@v1.0.0 --skill quikb-skill --copy
+npx skills add Quantiq-Software/quikb-skill --skill quikb-skill --copy
 ```
 
-- `@v1.0.0` pins a release. Omit it to track the default branch.
+Without `@version`, it installs the latest release from the default branch.
+`main` only changes when a release is published, so this is the latest released
+skill, not work in progress.
+
+For a reproducible install, pin a release tag instead:
+
+```bash
+npx skills add Quantiq-Software/quikb-skill@v1.0.1 --skill quikb-skill --copy
+```
+
 - `--copy` writes real files instead of symlinks. Keep it: copies survive ZIPs,
   other machines and Windows.
 - Add `-a <agent>` to target specific agents, or `--all` for every detected
@@ -65,10 +74,10 @@ Paste this into your coding agent from the project root:
 ```text
 Install and configure the QuikB public frontend skill in this project by
 following this guide:
-https://raw.githubusercontent.com/Quantiq-Software/quikb-skill/v1.0.0/docs/agent-install.md
+https://raw.githubusercontent.com/Quantiq-Software/quikb-skill/main/docs/agent-install.md
 ```
 
-The agent detects your harness, installs the pinned version, verifies it and
+The agent detects your harness, installs the latest release, verifies it and
 reports the result. See [`docs/agent-install.md`](docs/agent-install.md).
 
 ### npm installer (planned)
@@ -127,10 +136,14 @@ frontend code that matches it.
 
 ## Versioning
 
-Releases are git tags (`vX.Y.Z`) that match `metadata.version` in
-`SKILL.md`. Pin a tag in production installs so a content-API change cannot
-silently alter a working frontend. The `verified:` date records when the skill
-was last checked against the live API.
+Releases are git tags (`vX.Y.Z`) that match `metadata.version` in `SKILL.md`.
+The default branch (`main`) is advanced only by a release, so an unpinned
+install always tracks the latest released skill; a pinned tag is for
+reproducible builds. `skills-lock.json` records what a project installed, and
+`npx skills check` / `npx skills update` manage upgrades. Pin a tag in
+production when a content-API change must not silently alter a working
+frontend. The `verified:` date records when the skill was last checked against
+the live API.
 
 ## Layout
 

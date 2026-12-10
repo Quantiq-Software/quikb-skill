@@ -52,17 +52,19 @@ harness directory for a tool the user did not choose.
 Preferred method, if Node.js 22.20+ is available:
 
 ```bash
-npx skills add Quantiq-Software/quikb-skill@v1.0.0 --skill quikb-skill --copy -y
+npx skills add Quantiq-Software/quikb-skill --skill quikb-skill --copy -y
 ```
 
-This detects harnesses itself and writes a `skills-lock.json`.
+This installs the latest release from the default branch, detects harnesses
+itself and writes a `skills-lock.json`. Only if the user explicitly asks for a
+frozen version, append a release tag such as `@v1.0.1`; do not invent a version.
 
 Fallback, if `npx` is unavailable or the command fails for a network reason:
-clone the pinned release and copy the folder into each detected target from
+clone the default branch and copy the folder into each detected target from
 step 2:
 
 ```bash
-git clone --depth 1 --branch v1.0.0 https://github.com/Quantiq-Software/quikb-skill.git /tmp/quikb-skill
+git clone --depth 1 https://github.com/Quantiq-Software/quikb-skill.git /tmp/quikb-skill
 mkdir -p <harness>/skills
 cp -R /tmp/quikb-skill/skills/quikb-skill <harness>/skills/
 rm -rf /tmp/quikb-skill
@@ -77,8 +79,11 @@ For every target written:
 ```bash
 test -f <target>/SKILL.md && echo "ok: <target>"
 grep -E '^name: quikb-skill$' <target>/SKILL.md
-grep -E '^  version: "1.0.0"$' <target>/SKILL.md
+grep -E '^  version: "[0-9]+\.[0-9]+\.[0-9]+"$' <target>/SKILL.md
 ```
+
+Report the version you found. Do not hardcode one; the latest release changes
+over time.
 
 If the `skills` CLI is available, also run:
 
