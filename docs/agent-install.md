@@ -57,7 +57,7 @@ npx skills add Quantiq-Software/quikb-skill --skill quikb-skill --copy -y
 
 This installs the latest release from the default branch, detects harnesses
 itself and writes a `skills-lock.json`. Only if the user explicitly asks for a
-frozen version, append a release tag such as `@v1.0.1`; do not invent a version.
+frozen version, append a release tag such as `@v1.0.2`; do not invent a version.
 
 Fallback, if `npx` is unavailable or the command fails for a network reason:
 clone the default branch and copy the folder into each detected target from

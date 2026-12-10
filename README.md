@@ -38,34 +38,17 @@ home directory.
 
 ### Recommended: the `skills` CLI
 
-Run from your frontend project root:
+Run from your frontend project root (requires Node.js 22.20+):
 
 ```bash
 npx skills add Quantiq-Software/quikb-skill --skill quikb-skill --copy
 ```
 
-Without `@version`, it installs the latest release from the default branch.
-`main` only changes when a release is published, so this is the latest released
-skill, not work in progress.
+This installs the latest release as real files rather than symlinks. To pin a
+specific release, append its tag, for example
+`Quantiq-Software/quikb-skill@v1.0.2`. To update later, run `npx skills update`.
 
-For a reproducible install, pin a release tag instead:
-
-```bash
-npx skills add Quantiq-Software/quikb-skill@v1.0.1 --skill quikb-skill --copy
-```
-
-- `--copy` writes real files instead of symlinks. Keep it: copies survive ZIPs,
-  other machines and Windows.
-- Add `-a <agent>` to target specific agents, or `--all` for every detected
-  agent without prompts.
-
-Verify and update:
-
-```bash
-npx skills list
-npx skills check
-npx skills update
-```
+Then reload your agent and use `@quikb-skill`.
 
 ### Let your agent install it
 
@@ -80,21 +63,27 @@ https://raw.githubusercontent.com/Quantiq-Software/quikb-skill/main/docs/agent-i
 The agent detects your harness, installs the latest release, verifies it and
 reports the result. See [`docs/agent-install.md`](docs/agent-install.md).
 
-### npm installer (planned)
-
-```bash
-npx quikb-skill install
-```
-
-Not published yet. Until then, use the `skills` CLI or a manual copy.
-
-### `curl` installer (planned)
+### `curl` installer (no Node required)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Quantiq-Software/quikb-skill/main/cli/install.sh | bash
 ```
 
-Not published yet. Until then, use the `skills` CLI or a manual copy.
+Pass flags after `bash -s --`, for example to pin a release or choose harnesses:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Quantiq-Software/quikb-skill/main/cli/install.sh \
+  | bash -s -- --ref=v1.0.2 --tools=opencode,claude
+```
+
+On Windows (PowerShell):
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/Quantiq-Software/quikb-skill/main/cli/install.ps1 -OutFile install.ps1
+.\install.ps1 -Ref v1.0.2
+```
+
+Use `--help` (`-Help` in PowerShell) for all options, including `--uninstall`.
 
 ### Manual copy
 
@@ -150,6 +139,8 @@ the live API.
 ```text
 README.md
 docs/agent-install.md
+cli/install.sh
+cli/install.ps1
 skills/quikb-skill/...
 ```
 
