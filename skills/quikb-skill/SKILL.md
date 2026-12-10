@@ -2,7 +2,7 @@
 name: quikb-skill
 description: Build or modify a public website that consumes this anonymous content and site-builder API. Use for page routing, posts, categories/tags, site settings, block rendering, search, pagination, media URLs, CORS/domain setup, and contact forms.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   verified: "2026-12-03"
 ---
 
