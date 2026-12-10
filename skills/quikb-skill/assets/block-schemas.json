@@ -1,0 +1,1477 @@
+[
+  {
+    "type": "rich_text",
+    "label": "Rich text",
+    "description": "Free-form rich text with headings, lists and links.",
+    "group": "content",
+    "version": 1,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [],
+    "json_schema": {
+      "additionalProperties": false,
+      "description": "`rich_text` block data; `html` is sanitized HTML.",
+      "properties": {
+        "html": {
+          "maxLength": 100000,
+          "title": "Html",
+          "type": "string"
+        },
+        "raw": {
+          "additionalProperties": true,
+          "title": "Raw",
+          "type": "object"
+        }
+      },
+      "required": [
+        "html",
+        "raw"
+      ],
+      "title": "RichTextBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "content_section",
+    "label": "Content section",
+    "description": "General section with optional header, rich-text body, media, CTA and up to 8 stats.",
+    "group": "content",
+    "version": 1,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [
+      "media"
+    ],
+    "json_schema": {
+      "$defs": {
+        "AboutStat": {
+          "additionalProperties": false,
+          "description": "A single value/label statistic in a content section.",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Id"
+            },
+            "value": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Value",
+              "type": "string"
+            },
+            "label": {
+              "maxLength": 255,
+              "minLength": 1,
+              "title": "Label",
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "label"
+          ],
+          "title": "AboutStat",
+          "type": "object"
+        },
+        "CtaLink": {
+          "additionalProperties": false,
+          "description": "A labelled link; `url` must be absolute `http(s)`.",
+          "properties": {
+            "label": {
+              "maxLength": 255,
+              "minLength": 1,
+              "title": "Label",
+              "type": "string"
+            },
+            "url": {
+              "maxLength": 500,
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "url"
+          ],
+          "title": "CtaLink",
+          "type": "object"
+        },
+        "RichTextData": {
+          "additionalProperties": false,
+          "description": "Rich-text payload: sanitized HTML plus the editor document.",
+          "properties": {
+            "html": {
+              "maxLength": 100000,
+              "title": "Html",
+              "type": "string"
+            },
+            "raw": {
+              "additionalProperties": true,
+              "title": "Raw",
+              "type": "object"
+            }
+          },
+          "required": [
+            "html",
+            "raw"
+          ],
+          "title": "RichTextData",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "General section with an optional header, body, media, stats and call to action.",
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitle"
+        },
+        "body": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RichTextData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "media": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Media"
+        },
+        "cta": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CtaLink"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stats": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/AboutStat"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stats"
+        }
+      },
+      "title": "ContentSectionBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "image",
+    "label": "Image",
+    "description": "A single image with an optional caption and alt text.",
+    "group": "content",
+    "version": 1,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [
+      "media"
+    ],
+    "json_schema": {
+      "additionalProperties": false,
+      "description": "A single image with an optional caption and alt text.",
+      "properties": {
+        "media": {
+          "format": "uuid",
+          "title": "Media",
+          "type": "string"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "alt": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alt"
+        }
+      },
+      "required": [
+        "media"
+      ],
+      "title": "ImageBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "gallery",
+    "label": "Gallery",
+    "description": "A grid or carousel of images with optional captions and alt text.",
+    "group": "content",
+    "version": 1,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [
+      "items[].media"
+    ],
+    "json_schema": {
+      "$defs": {
+        "GalleryItem": {
+          "additionalProperties": false,
+          "description": "One image in a gallery.",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Id"
+            },
+            "media": {
+              "format": "uuid",
+              "title": "Media",
+              "type": "string"
+            },
+            "caption": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Caption"
+            },
+            "alt": {
+              "anyOf": [
+                {
+                  "maxLength": 255,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Alt"
+            }
+          },
+          "required": [
+            "media"
+          ],
+          "title": "GalleryItem",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A gallery of images with an optional caption and alt text.",
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/GalleryItem"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "layout": {
+          "default": "grid",
+          "enum": [
+            "grid",
+            "carousel"
+          ],
+          "title": "Layout",
+          "type": "string"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "GalleryBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "video_embed",
+    "label": "Video embed",
+    "description": "An embedded YouTube or Vimeo video with an optional title and caption.",
+    "group": "content",
+    "version": 1,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [],
+    "json_schema": {
+      "additionalProperties": false,
+      "description": "An embedded video from a supported provider.",
+      "properties": {
+        "provider": {
+          "enum": [
+            "youtube",
+            "vimeo"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 500,
+          "title": "Url",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "aspect_ratio": {
+          "default": "16:9",
+          "enum": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "url"
+      ],
+      "title": "VideoEmbedBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "quote",
+    "label": "Quote",
+    "description": "A standalone quote with optional attribution and role.",
+    "group": "content",
+    "version": 1,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [],
+    "json_schema": {
+      "additionalProperties": false,
+      "description": "A standalone quote with optional attribution.",
+      "properties": {
+        "quote": {
+          "maxLength": 5000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "attribution": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribution"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        }
+      },
+      "required": [
+        "quote"
+      ],
+      "title": "QuoteBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "code",
+    "label": "Code",
+    "description": "A plain-text code sample rendered escaped, never as HTML; optional language and filename.",
+    "group": "content",
+    "version": 1,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [],
+    "json_schema": {
+      "additionalProperties": false,
+      "description": "Plain-text code sample; never sanitized or rendered as HTML.",
+      "properties": {
+        "code": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "maxLength": 50,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "filename": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Filename"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "CodeBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "divider",
+    "label": "Divider",
+    "description": "A visual separator: line, space or dots.",
+    "group": "content",
+    "version": 1,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [],
+    "json_schema": {
+      "additionalProperties": false,
+      "description": "A purely visual separator.",
+      "properties": {
+        "style": {
+          "default": "line",
+          "enum": [
+            "line",
+            "space",
+            "dots"
+          ],
+          "title": "Style",
+          "type": "string"
+        }
+      },
+      "title": "DividerBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "item_list",
+    "label": "Item list",
+    "description": "Structured flat list of records (locations, services, team). Use testimonials, pricing or faq when their semantics fit; use this only for collections that do not.",
+    "group": "content",
+    "version": 1,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [
+      "items[].media"
+    ],
+    "json_schema": {
+      "$defs": {
+        "AttributePair": {
+          "additionalProperties": false,
+          "description": "A label/value row attached to an item-list entry.",
+          "properties": {
+            "label": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Label",
+              "type": "string"
+            },
+            "value": {
+              "maxLength": 255,
+              "minLength": 1,
+              "title": "Value",
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "value"
+          ],
+          "title": "AttributePair",
+          "type": "object"
+        },
+        "ItemListEntry": {
+          "additionalProperties": false,
+          "description": "One structured record in an item list.",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Id"
+            },
+            "title": {
+              "maxLength": 255,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "subtitle": {
+              "anyOf": [
+                {
+                  "maxLength": 255,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Subtitle"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "maxLength": 2000,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Description"
+            },
+            "media": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Media"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Url"
+            },
+            "attributes": {
+              "items": {
+                "$ref": "#/$defs/AttributePair"
+              },
+              "maxItems": 10,
+              "title": "Attributes",
+              "type": "array"
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "title": "ItemListEntry",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Structured records that do not fit the dedicated collection blocks.",
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitle"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ItemListEntry"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "layout": {
+          "default": "list",
+          "enum": [
+            "list",
+            "grid",
+            "cards"
+          ],
+          "title": "Layout",
+          "type": "string"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "ItemListBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "cta",
+    "label": "Call to action",
+    "description": "A title, supporting text and a required button.",
+    "group": "marketing",
+    "version": 2,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [],
+    "json_schema": {
+      "$defs": {
+        "CtaLink": {
+          "additionalProperties": false,
+          "description": "A labelled link; `url` must be absolute `http(s)`.",
+          "properties": {
+            "label": {
+              "maxLength": 255,
+              "minLength": 1,
+              "title": "Label",
+              "type": "string"
+            },
+            "url": {
+              "maxLength": 500,
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "url"
+          ],
+          "title": "CtaLink",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A heading, supporting text and a button.",
+      "properties": {
+        "title": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitle"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "button": {
+          "$ref": "#/$defs/CtaLink"
+        }
+      },
+      "required": [
+        "title",
+        "button"
+      ],
+      "title": "CtaBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "faq",
+    "label": "FAQ",
+    "description": "Question/answer pairs.",
+    "group": "marketing",
+    "version": 2,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [],
+    "json_schema": {
+      "$defs": {
+        "FaqItem": {
+          "additionalProperties": false,
+          "description": "One question/answer pair in a `faq` block.",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Id"
+            },
+            "question": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Question",
+              "type": "string"
+            },
+            "answer": {
+              "maxLength": 5000,
+              "minLength": 1,
+              "title": "Answer",
+              "type": "string"
+            }
+          },
+          "required": [
+            "question",
+            "answer"
+          ],
+          "title": "FaqItem",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Frequently asked questions.",
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitle"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/FaqItem"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "FaqBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "testimonials",
+    "label": "Testimonials",
+    "description": "Quotes with person, role and optional avatar/rating.",
+    "group": "marketing",
+    "version": 1,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [
+      "testimonials[].media"
+    ],
+    "json_schema": {
+      "$defs": {
+        "Testimonial": {
+          "additionalProperties": false,
+          "description": "A quote with attribution and an optional avatar and rating.",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Id"
+            },
+            "quote": {
+              "maxLength": 5000,
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "name": {
+              "maxLength": 255,
+              "minLength": 1,
+              "title": "Name",
+              "type": "string"
+            },
+            "role": {
+              "anyOf": [
+                {
+                  "maxLength": 255,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Role"
+            },
+            "media": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Media"
+            },
+            "rating": {
+              "anyOf": [
+                {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Rating"
+            }
+          },
+          "required": [
+            "quote",
+            "name"
+          ],
+          "title": "Testimonial",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Quotes with person, role and optional avatar/rating.",
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitle"
+        },
+        "testimonials": {
+          "items": {
+            "$ref": "#/$defs/Testimonial"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Testimonials",
+          "type": "array"
+        }
+      },
+      "required": [
+        "testimonials"
+      ],
+      "title": "TestimonialsBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "pricing",
+    "label": "Pricing",
+    "description": "Plans with prices, optional discounts, features, a featured plan and CTA.",
+    "group": "marketing",
+    "version": 3,
+    "form": false,
+    "usable_in": [
+      "page",
+      "post"
+    ],
+    "media_paths": [],
+    "json_schema": {
+      "$defs": {
+        "CtaLink": {
+          "additionalProperties": false,
+          "description": "A labelled link; `url` must be absolute `http(s)`.",
+          "properties": {
+            "label": {
+              "maxLength": 255,
+              "minLength": 1,
+              "title": "Label",
+              "type": "string"
+            },
+            "url": {
+              "maxLength": 500,
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "url"
+          ],
+          "title": "CtaLink",
+          "type": "object"
+        },
+        "PricingPlan": {
+          "additionalProperties": false,
+          "description": "One plan in a `pricing` block.",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Id"
+            },
+            "name": {
+              "maxLength": 255,
+              "minLength": 1,
+              "title": "Name",
+              "type": "string"
+            },
+            "price": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Price"
+            },
+            "discount": {
+              "anyOf": [
+                {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Discount"
+            },
+            "discount_until": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Discount Until"
+            },
+            "discount_price": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Discount Price"
+            },
+            "period": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Period"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "maxLength": 1000,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Description"
+            },
+            "features": {
+              "items": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "title": "Features",
+              "type": "array"
+            },
+            "featured": {
+              "default": false,
+              "title": "Featured",
+              "type": "boolean"
+            },
+            "cta": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CtaLink"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "name",
+            "price"
+          ],
+          "title": "PricingPlan",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A set of pricing plans.",
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitle"
+        },
+        "plans": {
+          "items": {
+            "$ref": "#/$defs/PricingPlan"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Plans",
+          "type": "array"
+        }
+      },
+      "required": [
+        "plans"
+      ],
+      "title": "PricingBlock",
+      "type": "object"
+    }
+  },
+  {
+    "type": "contact",
+    "label": "Contact form",
+    "description": "Contact form with configurable fields. Page-only.",
+    "group": "forms",
+    "version": 2,
+    "form": true,
+    "usable_in": [
+      "page"
+    ],
+    "media_paths": [],
+    "json_schema": {
+      "$defs": {
+        "ContactField": {
+          "additionalProperties": false,
+          "description": "A contact-form field configuration; `key` identifies the field.",
+          "properties": {
+            "key": {
+              "maxLength": 100,
+              "pattern": "^[-a-zA-Z0-9_]+$",
+              "title": "Key",
+              "type": "string"
+            },
+            "label": {
+              "maxLength": 255,
+              "minLength": 1,
+              "title": "Label",
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "text",
+                "email",
+                "tel",
+                "textarea",
+                "select",
+                "checkbox"
+              ],
+              "title": "Type",
+              "type": "string"
+            },
+            "required": {
+              "default": false,
+              "title": "Required",
+              "type": "boolean"
+            },
+            "placeholder": {
+              "anyOf": [
+                {
+                  "maxLength": 255,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Placeholder"
+            },
+            "options": {
+              "anyOf": [
+                {
+                  "items": {
+                    "maxLength": 255,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Options"
+            }
+          },
+          "required": [
+            "key",
+            "label",
+            "type"
+          ],
+          "title": "ContactField",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A contact form with configurable fields.",
+      "properties": {
+        "title": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitle"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 5000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "submit_label": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Submit Label",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/ContactField"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "submit_label",
+        "fields"
+      ],
+      "title": "ContactBlock",
+      "type": "object"
+    }
+  }
+]
