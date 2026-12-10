@@ -52,7 +52,7 @@ harness directory for a tool the user did not choose.
 Preferred method, if Node.js 22.20+ is available:
 
 ```bash
-npx skills add cristianjs19/quikb-skill@v1.0.0 --skill quikb-skill --copy -y
+npx skills add Quantiq-Software/quikb-skill@v1.0.0 --skill quikb-skill --copy -y
 ```
 
 This detects harnesses itself and writes a `skills-lock.json`.
@@ -62,7 +62,7 @@ clone the pinned release and copy the folder into each detected target from
 step 2:
 
 ```bash
-git clone --depth 1 --branch v1.0.0 https://github.com/cristianjs19/quikb-skill.git /tmp/quikb-skill
+git clone --depth 1 --branch v1.0.0 https://github.com/Quantiq-Software/quikb-skill.git /tmp/quikb-skill
 mkdir -p <harness>/skills
 cp -R /tmp/quikb-skill/skills/quikb-skill <harness>/skills/
 rm -rf /tmp/quikb-skill

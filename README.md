@@ -41,7 +41,7 @@ home directory.
 Run from your frontend project root:
 
 ```bash
-npx skills add cristianjs19/quikb-skill@v1.0.0 --skill quikb-skill --copy
+npx skills add Quantiq-Software/quikb-skill@v1.0.0 --skill quikb-skill --copy
 ```
 
 - `@v1.0.0` pins a release. Omit it to track the default branch.
@@ -65,7 +65,7 @@ Paste this into your coding agent from the project root:
 ```text
 Install and configure the QuikB public frontend skill in this project by
 following this guide:
-https://raw.githubusercontent.com/cristianjs19/quikb-skill/v1.0.0/docs/agent-install.md
+https://raw.githubusercontent.com/Quantiq-Software/quikb-skill/v1.0.0/docs/agent-install.md
 ```
 
 The agent detects your harness, installs the pinned version, verifies it and
@@ -82,7 +82,7 @@ Not published yet. Until then, use the `skills` CLI or a manual copy.
 ### `curl` installer (planned)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/cristianjs19/quikb-skill/main/cli/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Quantiq-Software/quikb-skill/main/cli/install.sh | bash
 ```
 
 Not published yet. Until then, use the `skills` CLI or a manual copy.
