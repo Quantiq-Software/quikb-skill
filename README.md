@@ -89,20 +89,20 @@ Use `--help` (`-Help` in PowerShell) for all options, including `--uninstall`.
 
 Copy `skills/quikb-skill/` into your harness's project skills directory:
 
-| Harness | Project path |
-| --- | --- |
-| Claude Code | `.claude/skills/quikb-skill/` |
-| Codex CLI | `.agents/skills/quikb-skill/` |
-| Cursor | `.cursor/skills/quikb-skill/` |
-| OpenCode | `.opencode/skills/quikb-skill/` |
-| DeepSeek Harness | `.dsh/skills/quikb-skill/` |
-| Pi | `.pi/skills/quikb-skill/` |
-| Gemini CLI | `.gemini/skills/quikb-skill/` |
-| GitHub Copilot | `.github/skills/quikb-skill/` |
-| Antigravity | `.agent/skills/quikb-skill/` |
-| Grok Build | `.grok/skills/quikb-skill/` |
-| Kiro CLI | `.kiro/skills/quikb-skill/` |
-| Qwen Code | `.qwen/skills/quikb-skill/` |
+| Harness          | Project path                    |
+| ---------------- | ------------------------------- |
+| Claude Code      | `.claude/skills/quikb-skill/`   |
+| Codex CLI        | `.agents/skills/quikb-skill/`   |
+| Cursor           | `.cursor/skills/quikb-skill/`   |
+| OpenCode         | `.opencode/skills/quikb-skill/` |
+| DeepSeek Harness | `.dsh/skills/quikb-skill/`      |
+| Pi               | `.pi/skills/quikb-skill/`       |
+| Gemini CLI       | `.gemini/skills/quikb-skill/`   |
+| GitHub Copilot   | `.github/skills/quikb-skill/`   |
+| Antigravity      | `.agent/skills/quikb-skill/`    |
+| Grok Build       | `.grok/skills/quikb-skill/`     |
+| Kiro CLI         | `.kiro/skills/quikb-skill/`     |
+| Qwen Code        | `.qwen/skills/quikb-skill/`     |
 
 For example:
 
@@ -122,27 +122,3 @@ with `@quikb-skill`. A first request that works well:
 
 The skill asks for your API origin, reads the public contract, and writes
 frontend code that matches it.
-
-## Versioning
-
-Releases are git tags (`vX.Y.Z`) that match `metadata.version` in `SKILL.md`.
-The default branch (`main`) is advanced only by a release, so an unpinned
-install always tracks the latest released skill; a pinned tag is for
-reproducible builds. `skills-lock.json` records what a project installed, and
-`npx skills check` / `npx skills update` manage upgrades. Pin a tag in
-production when a content-API change must not silently alter a working
-frontend. The `verified:` date records when the skill was last checked against
-the live API.
-
-## Layout
-
-```text
-README.md
-docs/agent-install.md
-cli/install.sh
-cli/install.ps1
-skills/quikb-skill/...
-```
-
-The skill is published automatically from the private authoring repository on
-release tags; do not edit the copy in this repo directly.
